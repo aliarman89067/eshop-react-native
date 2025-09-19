@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "multi-tenant-mobile-app",
-    "slug": "multi-tenant-mobile-app",
+    "name": "Eshop",
+    "slug": "Eshop",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
