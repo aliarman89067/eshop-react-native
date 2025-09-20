@@ -31,6 +31,10 @@ const LoginScreen = () => {
     },
   });
 
+  const handleSignupNavigation = () => {
+    router.push("/(routes)/signup");
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-white">
       <KeyboardAvoidingView
@@ -53,7 +57,7 @@ const LoginScreen = () => {
           {/* Form Fields */}
           <View className="gap-6 mt-8">
             {/* Email Field */}
-            <View className="mt-6">
+            <View>
               <Text className="text-gray-800 text-base font-poppins-medium mb-3">
                 Email
               </Text>
@@ -101,7 +105,7 @@ const LoginScreen = () => {
                 </Text>
               )}
             </View>
-            <View className="mt-6">
+            <View>
               <Text className="text-gray-800 text-base font-poppins-medium mb-3">
                 Password
               </Text>
@@ -157,7 +161,7 @@ const LoginScreen = () => {
             <TouchableOpacity
               activeOpacity={0.7}
               className="self-end mt-2"
-              onPress={() => router.push("/(routes)/forgot-password/index")}
+              onPress={() => router.push("/(routes)/forgot-password")}
             >
               <Text className="text-blue-600 font-poppins-medium">
                 Forgot Password?
@@ -182,7 +186,40 @@ const LoginScreen = () => {
             <View className="flex-1 h-px bg-gray-300"></View>
           </View>
           {/* Social Login Buttons */}
-          <View className="space-y-4 mt-8">{/* Google Sign In */}</View>
+          <View className="space-y-4 mt-8">
+            {/* Google Sign In */}
+            <TouchableOpacity
+              activeOpacity={0.7}
+              className="flex-row items-center mb-3 justify-center bg-white border border-gray-200 rounded-xl py-4"
+            >
+              <View className="w-6 h-6 mr-3">
+                <Ionicons name="logo-google" size={20} />
+              </View>
+              <Text className="text-gray-800 text-base">
+                Sign In With Google
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              className="flex-row items-center mb-3 justify-center bg-white border border-gray-200 rounded-xl py-4"
+            >
+              <View className="w-6 h-6 mr-3">
+                <Ionicons name="logo-facebook" size={20} />
+              </View>
+              <Text className="text-gray-800 text-base">
+                Sign In With Facebook
+              </Text>
+            </TouchableOpacity>
+          </View>
+          {/* Switch to sign up */}
+          <View className="flex-row justify-center mb-8">
+            <Text className="text-gray-600 font-poppins">
+              Don&apos;t have an account?{" "}
+            </Text>
+            <TouchableOpacity onPress={handleSignupNavigation}>
+              <Text className="text-blue-600 font-poppins">Sign Up</Text>
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
